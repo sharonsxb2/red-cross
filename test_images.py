@@ -2,7 +2,7 @@
 Test building detection on the added images
 """
 
-from building_detector import BuildingDetector
+from building_detection import BuildingDetector
 import os
 import glob
 

@@ -2,7 +2,7 @@
 Test building detection on PNG images only
 """
 
-from building_detector import BuildingDetector
+from building_detection import BuildingDetector
 import os
 import glob
 

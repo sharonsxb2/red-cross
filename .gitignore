@@ -9,22 +9,38 @@ venv/
 ENV/
 env/
 
-# Model cache
+# Model checkpoints (large binaries — see models/README.md)
+models/*.ckpt
+models/*.pth
+models/*.pt
+
+# Training outputs and experiment artifacts
+finetune/outputs/
+finetune/__pycache__/
+*.pt
+!finetune/repo_paths.py
+
+# Image data (download or symlink separately — see data/README.md)
+data/detected_buildings/
+
+# Model cache (Hugging Face, etc.)
 .cache/
 
-# Output files
+# Detection outputs
+detection_results/
 sample_detection.jpg
 
-# IDE
+# IDE / OS
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
-
-# OS
 .DS_Store
 Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Colab / notebook downloads
+mapillary_coords.csv

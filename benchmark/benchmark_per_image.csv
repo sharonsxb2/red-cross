@@ -1,0 +1,54 @@
+filename,gt_use,pred_use,use_correct,gt_condition,pred_condition,condition_correct
+1000092411712069_left_1.jpg,Residential,Residential,1,Good,Fair,0
+1000787472006623_right_1.jpg,Residential,Residential,1,Good,Poor,0
+1002081578135949_left_1.jpg,Non residential,Residential,0,Fair,Poor,0
+1002081578135949_right_4.jpg,Commercial,Residential,0,Good,Fair,0
+1006711704747004_right_1.jpg,Residential,Residential,1,Good,Fair,0
+1006711704747004_right_3.jpg,Residential,Residential,1,Good,Poor,0
+1007877717973850_right_1.jpg,Non residential,Residential,0,Good,Poor,0
+1008175807923059_left_1.jpg,Residential,Residential,1,Poor,Poor,1
+1008952783996482_right_1.jpg,Commercial,Commercial,1,Good,Poor,0
+1009292890642254_right_4.jpg,Residential,Residential,1,Good,Poor,0
+1009646697770166_right_1.jpg,Non residential,Residential,0,Good,Fair,0
+1010059041090562_left_2.jpg,Residential,Residential,1,Poor,Poor,1
+1013144410219608_right_4.jpg,Residential,Mixed,0,Fair,Fair,1
+1014346530606560_left_3.jpg,Residential,Mixed,0,Fair,Fair,1
+1014418490599417_right_2.jpg,Mixed,Non residential,0,Fair,Fair,1
+1014418490599417_right_3.jpg,Residential,Residential,1,Good,Fair,0
+1014418490599417_right_4.jpg,Commercial,Mixed,0,Fair,Fair,1
+1016288520399145_left_1.jpg,Residential,Mixed,0,Poor,Poor,1
+1017003883705776_right_5.jpg,Residential,Residential,1,Fair,Poor,0
+1019874743402503_left_1.jpg,Mixed,Non residential,0,Fair,Fair,1
+1019874743402503_right_1.jpg,Commercial,Mixed,0,Fair,Fair,1
+1020418899535444_right_1.jpg,Residential,Non residential,0,Good,Good,1
+1022913756433019_left_1.jpg,Commercial,Residential,0,Fair,Fair,1
+1022913756433019_left_2.jpg,Commercial,Mixed,0,Fair,Fair,1
+1031304399063181_left_1.jpg,Commercial,Residential,0,Poor,Poor,1
+1031304399063181_right_1.jpg,Commercial,Mixed,0,Fair,Good,0
+1031561422171432_left_1.jpg,Non residential,Residential,0,Good,Good,1
+1039733414727436_right_5.jpg,Residential,Residential,1,Poor,Poor,1
+1041796097791748_right_3.jpg,Non residential,Residential,0,Poor,Fair,0
+1042088951302311_right_1.jpg,Non residential,Residential,0,Fair,Poor,0
+1042600837687299_right_5.jpg,Residential,Residential,1,Good,Fair,0
+1056862606285934_left_2.jpg,Non residential,Mixed,0,Good,Fair,0
+1145756880662451_left_1.jpg,Non residential,Mixed,0,Poor,Poor,1
+512883805020792_right_2.jpg,Residential,Residential,1,Fair,Poor,0
+603269392673743_left_4.jpg,Commercial,Residential,0,Good,Poor,0
+606890438999036_left_1.jpg,Residential,Residential,1,Fair,Poor,0
+622886147232888_left_4.jpg,Residential,Residential,1,Fair,Poor,0
+622886147232888_right_1.jpg,Commercial,Mixed,0,Good,Fair,0
+622886147232888_right_2.jpg,Residential,Residential,1,Fair,Fair,1
+624782323766509_right_1.jpg,Residential,Residential,1,Good,Fair,0
+635471766051718_right_6.jpg,Residential,Mixed,0,Fair,Poor,0
+636595839151647_right_2.jpg,Residential,Mixed,0,Fair,Poor,0
+636811189278148_left_1.jpg,Residential,Residential,1,Good,Poor,0
+637152019102901_left_1.jpg,Residential,Residential,1,Poor,Poor,1
+637331482421639_left_1.jpg,Mixed,Commercial,0,Good,Fair,0
+639564585382969_left_1.jpg,Non residential,Mixed,0,Fair,Poor,0
+639564585382969_left_2.jpg,Residential,Residential,1,Fair,Poor,0
+640206925473214_left_2.jpg,Commercial,Mixed,0,Fair,Fair,1
+641061481863515_left_2.jpg,Mixed,Mixed,1,Good,Fair,0
+641628192112944_left_1.jpg,Mixed,Non residential,0,Good,Poor,0
+641834342068235_left_2.jpg,Residential,Residential,1,Poor,Poor,1
+641834342068235_left_4.jpg,Residential,Residential,1,Poor,Fair,0
+643486711642779_left_2.jpg,Residential,Mixed,0,Good,Poor,0

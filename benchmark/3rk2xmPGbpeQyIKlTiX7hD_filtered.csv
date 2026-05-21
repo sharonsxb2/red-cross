@@ -1,0 +1,13 @@
+filename,material,condition,completeness,use,confidence
+1000116418925676_left_1.jpg,Brick or cement/concrete block,Poor,Incomplete,Commercial,7
+1000116418925676_left_2.jpg,Brick or cement/concrete block,Fair,Complete,Mixed,8
+1000116418925676_right_1.jpg,Brick or cement/concrete block,Good,Complete,Non residential,8
+1000191558878006_left_1.jpg,Brick or cement/concrete block,Fair,Complete,Commercial,8
+1000191558878006_left_2.jpg,Corrugated metal,Poor,Incomplete,Non residential,7
+1001650751561816_left_1.jpg,Brick or cement/concrete block,Fair,Complete,Mixed,8
+1001650751561816_left_2.jpg,Brick or cement/concrete block,Fair,Complete,Mixed,8
+1001912834881321_left_1.jpg,Wood - crude/plank,Fair,Complete,Residential,7
+1001912834881321_left_2.jpg,Corrugated metal,Poor,Incomplete,Non residential,7
+1001912834881321_right_2.jpg,Wood - crude/plank,Fair,Complete,Mixed,8
+1002146588546782_left_1.jpg,Brick or cement/concrete block,Fair,Complete,Commercial,8
+1002146588546782_left_2.jpg,Brick or cement/concrete block,Good,Complete,Residential,8
