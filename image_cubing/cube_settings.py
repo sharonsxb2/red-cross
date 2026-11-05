@@ -4,8 +4,8 @@ import pandas as pd
 from PIL import Image, ImageDraw
 import py360convert
 
-PANO_DIR = "data/medan-sample"
-METADATA_CSV = "data/medan-metadata.csv"
+PANO_DIR = "data/medan-sample-2048"
+METADATA_CSV = "data/medan-metadata-2048.csv"
 OUT_DIR = "cubes"
 CALIB_DIR = "calibration"
 MANIFEST_CSV = "cube_manifest.csv"
