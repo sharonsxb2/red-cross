@@ -4,13 +4,13 @@ import pandas as pd
 from PIL import Image, ImageDraw
 import py360convert
 
-PANO_DIR = "data/medan-sample-2048"
-METADATA_CSV = "data/medan-metadata-2048.csv"
+PANO_DIR = "data/medan-batch1-2048"
+METADATA_CSV = "data/medan-batch1-metadata.csv"
 OUT_DIR = "cubes"
 CALIB_DIR = "calibration"
 MANIFEST_CSV = "cube_manifest.csv"
 
-YAW_SIGN = +1
+YAW_SIGN = -1
 SIDE_FACES = ["F", "B"]
 
 FACE_W = 512
@@ -59,7 +59,7 @@ def cube(img, yaw_deg, face_w=FACE_W, sign=None):
 
 
 def contact_sheet(rows, path, face_w=256):
-    keys = ["F", "R", "B", "L", "U", "D"]
+    keys = ["L", "F", "R", "B", "U", "D"]
     label_h = 18
     sheet = Image.new("RGB", (face_w * 6, (face_w + label_h) * len(rows)), "white")
     draw = ImageDraw.Draw(sheet)
