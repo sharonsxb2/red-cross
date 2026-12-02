@@ -59,7 +59,6 @@ def brightness_stats(gray, dark_cutoff=40, bright_cutoff=235):
         float(gray.mean()),
         float((gray < dark_cutoff).mean()),
         float((gray > bright_cutoff).mean()),
-
         
     )
 
@@ -125,9 +124,14 @@ def main():
                 blur = blur_score_tiled(middle, args.grid, args.percentile)
 
             # Brightness and contrast stay on the full (resized) face
+            mean_b, pct_dark, pct_bright = brightness_stats(gray)
+
+            '''
             mean_b, pct_dark, _ = brightness_stats(gray)
             h = gray.shape[0]
             _, _, pct_bright = brightness_stats(gray[int(h * 0.4):, :])
+            contrast = float(gray.std())
+            '''
             contrast = float(gray.std())
 
             reasons = []
