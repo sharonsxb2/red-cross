@@ -1,0 +1,2480 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Face filter review</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; background: #fafafa; color: #222; }
+  .bar { position: sticky; top: 0; background: #fafafa; padding: 8px 0; z-index: 5;
+          border-bottom: 1px solid #ddd; margin-bottom: 12px; }
+  button, select { padding: 6px 10px; margin: 2px; cursor: pointer; }
+  button.active { background: #222; color: #fff; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--w, 260px), 1fr)); gap: 12px; }
+  .card { background: #fff; border: 4px solid; border-radius: 6px; overflow: hidden; }
+  .card.kept { border-color: #2e9e4f; }
+  .card.dropped { border-color: #d33; }
+  .card img { width: 100%; display: block; aspect-ratio: 1 / 1; object-fit: cover; background: #ddd; }
+  .meta { font-size: 12px; padding: 6px 8px; line-height: 1.4; word-break: break-all; }
+  .kept .meta { background: #eaf7ee; }
+  .dropped .meta { background: #fdeaea; }
+</style></head>
+<body>
+<h2>Face filter review</h2>
+<div class="bar">
+  <b>200</b> faces &middot; <span style="color:#2e9e4f"><b>179</b> kept</span>
+  &middot; <span style="color:#d33"><b>21</b> dropped</span>
+  <br>
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="kept">Kept</button>
+  <button data-filter="dropped">Dropped</button>
+  <button data-filter="reason:dark">dark (21)</button>
+  &nbsp; Sort:
+  <select id="sort">
+    <option value="id">Name</option>
+    <option value="blur-asc">Blur score (blurriest first)</option>
+    <option value="blur-desc">Blur score (sharpest first)</option>
+    <option value="bright-asc">Brightness (darkest first)</option>
+    <option value="bright-desc">Brightness (brightest first)</option>
+  </select>
+  &nbsp; Size: <input type="range" id="size" min="120" max="600" value="260">
+  <span id="count"></span>
+</div>
+<div id="grid">
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="597.44" data-bright="103.68"
+     data-id="1008184174427717_B">
+  <a href="image_cubing/cubes/1008184174427717_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1008184174427717_B.jpg" alt="1008184174427717_B"></a>
+  <div class="meta">
+    <b>1008184174427717_B</b><br>
+    KEPT<br>
+    blur 597.44 &middot; bright 103.68<br>
+    dark 0.2119 &middot; blown 0.0918
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="626.15" data-bright="96.32"
+     data-id="1008184174427717_F">
+  <a href="image_cubing/cubes/1008184174427717_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1008184174427717_F.jpg" alt="1008184174427717_F"></a>
+  <div class="meta">
+    <b>1008184174427717_F</b><br>
+    KEPT<br>
+    blur 626.15 &middot; bright 96.32<br>
+    dark 0.2727 &middot; blown 0.0156
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="763.09" data-bright="127.21"
+     data-id="1017713356772245_B">
+  <a href="image_cubing/cubes/1017713356772245_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1017713356772245_B.jpg" alt="1017713356772245_B"></a>
+  <div class="meta">
+    <b>1017713356772245_B</b><br>
+    KEPT<br>
+    blur 763.09 &middot; bright 127.21<br>
+    dark 0.1593 &middot; blown 0.1538
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="1141.23" data-bright="55.43"
+     data-id="1017713356772245_F">
+  <a href="image_cubing/cubes/1017713356772245_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1017713356772245_F.jpg" alt="1017713356772245_F"></a>
+  <div class="meta">
+    <b>1017713356772245_F</b><br>
+    DROPPED: dark<br>
+    blur 1141.23 &middot; bright 55.43<br>
+    dark 0.5183 &middot; blown 0.0476
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="631.51" data-bright="112.23"
+     data-id="1080981290441928_B">
+  <a href="image_cubing/cubes/1080981290441928_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1080981290441928_B.jpg" alt="1080981290441928_B"></a>
+  <div class="meta">
+    <b>1080981290441928_B</b><br>
+    KEPT<br>
+    blur 631.51 &middot; bright 112.23<br>
+    dark 0.2218 &middot; blown 0.0441
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="389.21" data-bright="108.11"
+     data-id="1080981290441928_F">
+  <a href="image_cubing/cubes/1080981290441928_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1080981290441928_F.jpg" alt="1080981290441928_F"></a>
+  <div class="meta">
+    <b>1080981290441928_F</b><br>
+    KEPT<br>
+    blur 389.21 &middot; bright 108.11<br>
+    dark 0.198 &middot; blown 0.0694
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="926.14" data-bright="103.91"
+     data-id="1097660015178597_B">
+  <a href="image_cubing/cubes/1097660015178597_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1097660015178597_B.jpg" alt="1097660015178597_B"></a>
+  <div class="meta">
+    <b>1097660015178597_B</b><br>
+    KEPT<br>
+    blur 926.14 &middot; bright 103.91<br>
+    dark 0.2177 &middot; blown 0.0701
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="546.71" data-bright="99.91"
+     data-id="1097660015178597_F">
+  <a href="image_cubing/cubes/1097660015178597_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1097660015178597_F.jpg" alt="1097660015178597_F"></a>
+  <div class="meta">
+    <b>1097660015178597_F</b><br>
+    KEPT<br>
+    blur 546.71 &middot; bright 99.91<br>
+    dark 0.3095 &middot; blown 0.0149
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="701.06" data-bright="117.91"
+     data-id="1100275861400242_B">
+  <a href="image_cubing/cubes/1100275861400242_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1100275861400242_B.jpg" alt="1100275861400242_B"></a>
+  <div class="meta">
+    <b>1100275861400242_B</b><br>
+    KEPT<br>
+    blur 701.06 &middot; bright 117.91<br>
+    dark 0.1042 &middot; blown 0.0762
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="545.29" data-bright="36.9"
+     data-id="1100275861400242_F">
+  <a href="image_cubing/cubes/1100275861400242_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1100275861400242_F.jpg" alt="1100275861400242_F"></a>
+  <div class="meta">
+    <b>1100275861400242_F</b><br>
+    DROPPED: dark<br>
+    blur 545.29 &middot; bright 36.9<br>
+    dark 0.6312 &middot; blown 0.0005
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="415.17" data-bright="113.57"
+     data-id="1118575659733333_B">
+  <a href="image_cubing/cubes/1118575659733333_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1118575659733333_B.jpg" alt="1118575659733333_B"></a>
+  <div class="meta">
+    <b>1118575659733333_B</b><br>
+    KEPT<br>
+    blur 415.17 &middot; bright 113.57<br>
+    dark 0.2711 &middot; blown 0.093
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="514.22" data-bright="90.56"
+     data-id="1118575659733333_F">
+  <a href="image_cubing/cubes/1118575659733333_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1118575659733333_F.jpg" alt="1118575659733333_F"></a>
+  <div class="meta">
+    <b>1118575659733333_F</b><br>
+    KEPT<br>
+    blur 514.22 &middot; bright 90.56<br>
+    dark 0.3075 &middot; blown 0.01
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="664.43" data-bright="98.76"
+     data-id="1119640655976078_B">
+  <a href="image_cubing/cubes/1119640655976078_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1119640655976078_B.jpg" alt="1119640655976078_B"></a>
+  <div class="meta">
+    <b>1119640655976078_B</b><br>
+    KEPT<br>
+    blur 664.43 &middot; bright 98.76<br>
+    dark 0.2928 &middot; blown 0.0482
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="1032.41" data-bright="48.48"
+     data-id="1119640655976078_F">
+  <a href="image_cubing/cubes/1119640655976078_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1119640655976078_F.jpg" alt="1119640655976078_F"></a>
+  <div class="meta">
+    <b>1119640655976078_F</b><br>
+    DROPPED: dark<br>
+    blur 1032.41 &middot; bright 48.48<br>
+    dark 0.5519 &middot; blown 0.0004
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1056.1" data-bright="114.5"
+     data-id="1129489995307743_B">
+  <a href="image_cubing/cubes/1129489995307743_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1129489995307743_B.jpg" alt="1129489995307743_B"></a>
+  <div class="meta">
+    <b>1129489995307743_B</b><br>
+    KEPT<br>
+    blur 1056.1 &middot; bright 114.5<br>
+    dark 0.0975 &middot; blown 0.0647
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="541.37" data-bright="104.03"
+     data-id="1129489995307743_F">
+  <a href="image_cubing/cubes/1129489995307743_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1129489995307743_F.jpg" alt="1129489995307743_F"></a>
+  <div class="meta">
+    <b>1129489995307743_F</b><br>
+    KEPT<br>
+    blur 541.37 &middot; bright 104.03<br>
+    dark 0.2492 &middot; blown 0.0122
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1114.21" data-bright="93.24"
+     data-id="1135051281404290_B">
+  <a href="image_cubing/cubes/1135051281404290_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1135051281404290_B.jpg" alt="1135051281404290_B"></a>
+  <div class="meta">
+    <b>1135051281404290_B</b><br>
+    KEPT<br>
+    blur 1114.21 &middot; bright 93.24<br>
+    dark 0.374 &middot; blown 0.0983
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="922.25" data-bright="77.2"
+     data-id="1135051281404290_F">
+  <a href="image_cubing/cubes/1135051281404290_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1135051281404290_F.jpg" alt="1135051281404290_F"></a>
+  <div class="meta">
+    <b>1135051281404290_F</b><br>
+    KEPT<br>
+    blur 922.25 &middot; bright 77.2<br>
+    dark 0.4205 &middot; blown 0.0748
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="821.44" data-bright="109.35"
+     data-id="1147608296963268_B">
+  <a href="image_cubing/cubes/1147608296963268_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1147608296963268_B.jpg" alt="1147608296963268_B"></a>
+  <div class="meta">
+    <b>1147608296963268_B</b><br>
+    KEPT<br>
+    blur 821.44 &middot; bright 109.35<br>
+    dark 0.1929 &middot; blown 0.0762
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="771.98" data-bright="102.2"
+     data-id="1147608296963268_F">
+  <a href="image_cubing/cubes/1147608296963268_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1147608296963268_F.jpg" alt="1147608296963268_F"></a>
+  <div class="meta">
+    <b>1147608296963268_F</b><br>
+    KEPT<br>
+    blur 771.98 &middot; bright 102.2<br>
+    dark 0.181 &middot; blown 0.011
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="738.29" data-bright="94.79"
+     data-id="1148246273681703_B">
+  <a href="image_cubing/cubes/1148246273681703_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1148246273681703_B.jpg" alt="1148246273681703_B"></a>
+  <div class="meta">
+    <b>1148246273681703_B</b><br>
+    KEPT<br>
+    blur 738.29 &middot; bright 94.79<br>
+    dark 0.3011 &middot; blown 0.0262
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="394.92" data-bright="105.37"
+     data-id="1148246273681703_F">
+  <a href="image_cubing/cubes/1148246273681703_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1148246273681703_F.jpg" alt="1148246273681703_F"></a>
+  <div class="meta">
+    <b>1148246273681703_F</b><br>
+    KEPT<br>
+    blur 394.92 &middot; bright 105.37<br>
+    dark 0.196 &middot; blown 0.0643
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="367.5" data-bright="109.77"
+     data-id="1173186107572305_B">
+  <a href="image_cubing/cubes/1173186107572305_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1173186107572305_B.jpg" alt="1173186107572305_B"></a>
+  <div class="meta">
+    <b>1173186107572305_B</b><br>
+    KEPT<br>
+    blur 367.5 &middot; bright 109.77<br>
+    dark 0.2863 &middot; blown 0.0548
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="846.88" data-bright="71.37"
+     data-id="1173186107572305_F">
+  <a href="image_cubing/cubes/1173186107572305_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1173186107572305_F.jpg" alt="1173186107572305_F"></a>
+  <div class="meta">
+    <b>1173186107572305_F</b><br>
+    KEPT<br>
+    blur 846.88 &middot; bright 71.37<br>
+    dark 0.3466 &middot; blown 0.0039
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="491.66" data-bright="97.62"
+     data-id="1226427498421239_B">
+  <a href="image_cubing/cubes/1226427498421239_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1226427498421239_B.jpg" alt="1226427498421239_B"></a>
+  <div class="meta">
+    <b>1226427498421239_B</b><br>
+    KEPT<br>
+    blur 491.66 &middot; bright 97.62<br>
+    dark 0.2273 &middot; blown 0.0213
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="599.03" data-bright="105.44"
+     data-id="1226427498421239_F">
+  <a href="image_cubing/cubes/1226427498421239_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1226427498421239_F.jpg" alt="1226427498421239_F"></a>
+  <div class="meta">
+    <b>1226427498421239_F</b><br>
+    KEPT<br>
+    blur 599.03 &middot; bright 105.44<br>
+    dark 0.3099 &middot; blown 0.0225
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="942.32" data-bright="62.54"
+     data-id="1284000549508005_B">
+  <a href="image_cubing/cubes/1284000549508005_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1284000549508005_B.jpg" alt="1284000549508005_B"></a>
+  <div class="meta">
+    <b>1284000549508005_B</b><br>
+    KEPT<br>
+    blur 942.32 &middot; bright 62.54<br>
+    dark 0.4528 &middot; blown 0.004
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1436.89" data-bright="75.78"
+     data-id="1284000549508005_F">
+  <a href="image_cubing/cubes/1284000549508005_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1284000549508005_F.jpg" alt="1284000549508005_F"></a>
+  <div class="meta">
+    <b>1284000549508005_F</b><br>
+    KEPT<br>
+    blur 1436.89 &middot; bright 75.78<br>
+    dark 0.291 &middot; blown 0.0035
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="484.65" data-bright="103.75"
+     data-id="1339792047437008_B">
+  <a href="image_cubing/cubes/1339792047437008_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1339792047437008_B.jpg" alt="1339792047437008_B"></a>
+  <div class="meta">
+    <b>1339792047437008_B</b><br>
+    KEPT<br>
+    blur 484.65 &middot; bright 103.75<br>
+    dark 0.2455 &middot; blown 0.0201
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="583.65" data-bright="77.79"
+     data-id="1339792047437008_F">
+  <a href="image_cubing/cubes/1339792047437008_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1339792047437008_F.jpg" alt="1339792047437008_F"></a>
+  <div class="meta">
+    <b>1339792047437008_F</b><br>
+    KEPT<br>
+    blur 583.65 &middot; bright 77.79<br>
+    dark 0.3483 &middot; blown 0.0
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="441.37" data-bright="100.33"
+     data-id="1357775068522729_B">
+  <a href="image_cubing/cubes/1357775068522729_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1357775068522729_B.jpg" alt="1357775068522729_B"></a>
+  <div class="meta">
+    <b>1357775068522729_B</b><br>
+    KEPT<br>
+    blur 441.37 &middot; bright 100.33<br>
+    dark 0.2425 &middot; blown 0.07
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="601.96" data-bright="104.83"
+     data-id="1357775068522729_F">
+  <a href="image_cubing/cubes/1357775068522729_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1357775068522729_F.jpg" alt="1357775068522729_F"></a>
+  <div class="meta">
+    <b>1357775068522729_F</b><br>
+    KEPT<br>
+    blur 601.96 &middot; bright 104.83<br>
+    dark 0.2631 &middot; blown 0.0132
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="600.8" data-bright="123.5"
+     data-id="1392488758380398_B">
+  <a href="image_cubing/cubes/1392488758380398_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1392488758380398_B.jpg" alt="1392488758380398_B"></a>
+  <div class="meta">
+    <b>1392488758380398_B</b><br>
+    KEPT<br>
+    blur 600.8 &middot; bright 123.5<br>
+    dark 0.0999 &middot; blown 0.0728
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="556.94" data-bright="99.25"
+     data-id="1392488758380398_F">
+  <a href="image_cubing/cubes/1392488758380398_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1392488758380398_F.jpg" alt="1392488758380398_F"></a>
+  <div class="meta">
+    <b>1392488758380398_F</b><br>
+    KEPT<br>
+    blur 556.94 &middot; bright 99.25<br>
+    dark 0.1808 &middot; blown 0.0054
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="555.79" data-bright="119.41"
+     data-id="1504729730193364_B">
+  <a href="image_cubing/cubes/1504729730193364_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1504729730193364_B.jpg" alt="1504729730193364_B"></a>
+  <div class="meta">
+    <b>1504729730193364_B</b><br>
+    KEPT<br>
+    blur 555.79 &middot; bright 119.41<br>
+    dark 0.108 &middot; blown 0.0758
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="468.3" data-bright="95.25"
+     data-id="1504729730193364_F">
+  <a href="image_cubing/cubes/1504729730193364_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1504729730193364_F.jpg" alt="1504729730193364_F"></a>
+  <div class="meta">
+    <b>1504729730193364_F</b><br>
+    KEPT<br>
+    blur 468.3 &middot; bright 95.25<br>
+    dark 0.2608 &middot; blown 0.0077
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="763.18" data-bright="120.11"
+     data-id="1539794603403282_B">
+  <a href="image_cubing/cubes/1539794603403282_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1539794603403282_B.jpg" alt="1539794603403282_B"></a>
+  <div class="meta">
+    <b>1539794603403282_B</b><br>
+    KEPT<br>
+    blur 763.18 &middot; bright 120.11<br>
+    dark 0.0968 &middot; blown 0.0993
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="712.12" data-bright="73.06"
+     data-id="1539794603403282_F">
+  <a href="image_cubing/cubes/1539794603403282_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1539794603403282_F.jpg" alt="1539794603403282_F"></a>
+  <div class="meta">
+    <b>1539794603403282_F</b><br>
+    KEPT<br>
+    blur 712.12 &middot; bright 73.06<br>
+    dark 0.4458 &middot; blown 0.0106
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="963.02" data-bright="108.83"
+     data-id="1544994072828423_B">
+  <a href="image_cubing/cubes/1544994072828423_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1544994072828423_B.jpg" alt="1544994072828423_B"></a>
+  <div class="meta">
+    <b>1544994072828423_B</b><br>
+    KEPT<br>
+    blur 963.02 &middot; bright 108.83<br>
+    dark 0.2579 &middot; blown 0.0661
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="546.1" data-bright="80.89"
+     data-id="1544994072828423_F">
+  <a href="image_cubing/cubes/1544994072828423_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1544994072828423_F.jpg" alt="1544994072828423_F"></a>
+  <div class="meta">
+    <b>1544994072828423_F</b><br>
+    KEPT<br>
+    blur 546.1 &middot; bright 80.89<br>
+    dark 0.3994 &middot; blown 0.0933
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="565.47" data-bright="100.44"
+     data-id="1593804597895388_B">
+  <a href="image_cubing/cubes/1593804597895388_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1593804597895388_B.jpg" alt="1593804597895388_B"></a>
+  <div class="meta">
+    <b>1593804597895388_B</b><br>
+    KEPT<br>
+    blur 565.47 &middot; bright 100.44<br>
+    dark 0.1805 &middot; blown 0.0282
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="718.61" data-bright="84.04"
+     data-id="1593804597895388_F">
+  <a href="image_cubing/cubes/1593804597895388_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1593804597895388_F.jpg" alt="1593804597895388_F"></a>
+  <div class="meta">
+    <b>1593804597895388_F</b><br>
+    KEPT<br>
+    blur 718.61 &middot; bright 84.04<br>
+    dark 0.2506 &middot; blown 0.0381
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="545.21" data-bright="88.41"
+     data-id="1643996009886484_B">
+  <a href="image_cubing/cubes/1643996009886484_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1643996009886484_B.jpg" alt="1643996009886484_B"></a>
+  <div class="meta">
+    <b>1643996009886484_B</b><br>
+    KEPT<br>
+    blur 545.21 &middot; bright 88.41<br>
+    dark 0.2319 &middot; blown 0.0393
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1529.43" data-bright="52.2"
+     data-id="1643996009886484_F">
+  <a href="image_cubing/cubes/1643996009886484_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1643996009886484_F.jpg" alt="1643996009886484_F"></a>
+  <div class="meta">
+    <b>1643996009886484_F</b><br>
+    KEPT<br>
+    blur 1529.43 &middot; bright 52.2<br>
+    dark 0.4869 &middot; blown 0.0208
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="491.78" data-bright="105.58"
+     data-id="1649782152292279_B">
+  <a href="image_cubing/cubes/1649782152292279_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1649782152292279_B.jpg" alt="1649782152292279_B"></a>
+  <div class="meta">
+    <b>1649782152292279_B</b><br>
+    KEPT<br>
+    blur 491.78 &middot; bright 105.58<br>
+    dark 0.1825 &middot; blown 0.0625
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="936.65" data-bright="41.24"
+     data-id="1649782152292279_F">
+  <a href="image_cubing/cubes/1649782152292279_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1649782152292279_F.jpg" alt="1649782152292279_F"></a>
+  <div class="meta">
+    <b>1649782152292279_F</b><br>
+    DROPPED: dark<br>
+    blur 936.65 &middot; bright 41.24<br>
+    dark 0.5931 &middot; blown 0.0008
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="501.02" data-bright="70.9"
+     data-id="1651963015414181_B">
+  <a href="image_cubing/cubes/1651963015414181_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1651963015414181_B.jpg" alt="1651963015414181_B"></a>
+  <div class="meta">
+    <b>1651963015414181_B</b><br>
+    KEPT<br>
+    blur 501.02 &middot; bright 70.9<br>
+    dark 0.3825 &middot; blown 0.0001
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="483.15" data-bright="100.79"
+     data-id="1651963015414181_F">
+  <a href="image_cubing/cubes/1651963015414181_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1651963015414181_F.jpg" alt="1651963015414181_F"></a>
+  <div class="meta">
+    <b>1651963015414181_F</b><br>
+    KEPT<br>
+    blur 483.15 &middot; bright 100.79<br>
+    dark 0.2655 &middot; blown 0.029
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="936.09" data-bright="107.61"
+     data-id="1667924557410407_B">
+  <a href="image_cubing/cubes/1667924557410407_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1667924557410407_B.jpg" alt="1667924557410407_B"></a>
+  <div class="meta">
+    <b>1667924557410407_B</b><br>
+    KEPT<br>
+    blur 936.09 &middot; bright 107.61<br>
+    dark 0.3251 &middot; blown 0.1429
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="963.59" data-bright="60.39"
+     data-id="1667924557410407_F">
+  <a href="image_cubing/cubes/1667924557410407_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1667924557410407_F.jpg" alt="1667924557410407_F"></a>
+  <div class="meta">
+    <b>1667924557410407_F</b><br>
+    DROPPED: dark<br>
+    blur 963.59 &middot; bright 60.39<br>
+    dark 0.5338 &middot; blown 0.0436
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="458.27" data-bright="100.63"
+     data-id="1674472829769665_B">
+  <a href="image_cubing/cubes/1674472829769665_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1674472829769665_B.jpg" alt="1674472829769665_B"></a>
+  <div class="meta">
+    <b>1674472829769665_B</b><br>
+    KEPT<br>
+    blur 458.27 &middot; bright 100.63<br>
+    dark 0.2937 &middot; blown 0.0248
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="674.71" data-bright="88.42"
+     data-id="1674472829769665_F">
+  <a href="image_cubing/cubes/1674472829769665_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1674472829769665_F.jpg" alt="1674472829769665_F"></a>
+  <div class="meta">
+    <b>1674472829769665_F</b><br>
+    KEPT<br>
+    blur 674.71 &middot; bright 88.42<br>
+    dark 0.1714 &middot; blown 0.0002
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="592.52" data-bright="121.21"
+     data-id="1693734987868177_B">
+  <a href="image_cubing/cubes/1693734987868177_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1693734987868177_B.jpg" alt="1693734987868177_B"></a>
+  <div class="meta">
+    <b>1693734987868177_B</b><br>
+    KEPT<br>
+    blur 592.52 &middot; bright 121.21<br>
+    dark 0.055 &middot; blown 0.0206
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="714.03" data-bright="98.02"
+     data-id="1693734987868177_F">
+  <a href="image_cubing/cubes/1693734987868177_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1693734987868177_F.jpg" alt="1693734987868177_F"></a>
+  <div class="meta">
+    <b>1693734987868177_F</b><br>
+    KEPT<br>
+    blur 714.03 &middot; bright 98.02<br>
+    dark 0.1972 &middot; blown 0.0301
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="555.63" data-bright="75.32"
+     data-id="1696685964525517_B">
+  <a href="image_cubing/cubes/1696685964525517_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1696685964525517_B.jpg" alt="1696685964525517_B"></a>
+  <div class="meta">
+    <b>1696685964525517_B</b><br>
+    KEPT<br>
+    blur 555.63 &middot; bright 75.32<br>
+    dark 0.3265 &middot; blown 0.0111
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="741.4" data-bright="63.64"
+     data-id="1696685964525517_F">
+  <a href="image_cubing/cubes/1696685964525517_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1696685964525517_F.jpg" alt="1696685964525517_F"></a>
+  <div class="meta">
+    <b>1696685964525517_F</b><br>
+    KEPT<br>
+    blur 741.4 &middot; bright 63.64<br>
+    dark 0.4466 &middot; blown 0.0131
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="724.15" data-bright="76.9"
+     data-id="1759956971510919_B">
+  <a href="image_cubing/cubes/1759956971510919_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1759956971510919_B.jpg" alt="1759956971510919_B"></a>
+  <div class="meta">
+    <b>1759956971510919_B</b><br>
+    KEPT<br>
+    blur 724.15 &middot; bright 76.9<br>
+    dark 0.348 &middot; blown 0.0024
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="702.01" data-bright="42.55"
+     data-id="1759956971510919_F">
+  <a href="image_cubing/cubes/1759956971510919_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1759956971510919_F.jpg" alt="1759956971510919_F"></a>
+  <div class="meta">
+    <b>1759956971510919_F</b><br>
+    DROPPED: dark<br>
+    blur 702.01 &middot; bright 42.55<br>
+    dark 0.5795 &middot; blown 0.0001
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="451.5" data-bright="98.58"
+     data-id="1782468315909176_B">
+  <a href="image_cubing/cubes/1782468315909176_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1782468315909176_B.jpg" alt="1782468315909176_B"></a>
+  <div class="meta">
+    <b>1782468315909176_B</b><br>
+    KEPT<br>
+    blur 451.5 &middot; bright 98.58<br>
+    dark 0.1455 &middot; blown 0.0437
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="564.44" data-bright="108.09"
+     data-id="1782468315909176_F">
+  <a href="image_cubing/cubes/1782468315909176_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1782468315909176_F.jpg" alt="1782468315909176_F"></a>
+  <div class="meta">
+    <b>1782468315909176_F</b><br>
+    KEPT<br>
+    blur 564.44 &middot; bright 108.09<br>
+    dark 0.2148 &middot; blown 0.0205
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="482.8" data-bright="145.5"
+     data-id="1798375294250824_B">
+  <a href="image_cubing/cubes/1798375294250824_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1798375294250824_B.jpg" alt="1798375294250824_B"></a>
+  <div class="meta">
+    <b>1798375294250824_B</b><br>
+    KEPT<br>
+    blur 482.8 &middot; bright 145.5<br>
+    dark 0.1004 &middot; blown 0.0703
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="432.46" data-bright="72.58"
+     data-id="1798375294250824_F">
+  <a href="image_cubing/cubes/1798375294250824_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1798375294250824_F.jpg" alt="1798375294250824_F"></a>
+  <div class="meta">
+    <b>1798375294250824_F</b><br>
+    KEPT<br>
+    blur 432.46 &middot; bright 72.58<br>
+    dark 0.3055 &middot; blown 0.0001
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="430.31" data-bright="88.58"
+     data-id="1800751337464476_B">
+  <a href="image_cubing/cubes/1800751337464476_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1800751337464476_B.jpg" alt="1800751337464476_B"></a>
+  <div class="meta">
+    <b>1800751337464476_B</b><br>
+    KEPT<br>
+    blur 430.31 &middot; bright 88.58<br>
+    dark 0.1975 &middot; blown 0.0046
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="978.87" data-bright="94.7"
+     data-id="1800751337464476_F">
+  <a href="image_cubing/cubes/1800751337464476_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1800751337464476_F.jpg" alt="1800751337464476_F"></a>
+  <div class="meta">
+    <b>1800751337464476_F</b><br>
+    KEPT<br>
+    blur 978.87 &middot; bright 94.7<br>
+    dark 0.3002 &middot; blown 0.0308
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="672.06" data-bright="107.4"
+     data-id="1921168518288885_B">
+  <a href="image_cubing/cubes/1921168518288885_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1921168518288885_B.jpg" alt="1921168518288885_B"></a>
+  <div class="meta">
+    <b>1921168518288885_B</b><br>
+    KEPT<br>
+    blur 672.06 &middot; bright 107.4<br>
+    dark 0.2405 &middot; blown 0.0963
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="528.58" data-bright="81.77"
+     data-id="1921168518288885_F">
+  <a href="image_cubing/cubes/1921168518288885_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1921168518288885_F.jpg" alt="1921168518288885_F"></a>
+  <div class="meta">
+    <b>1921168518288885_F</b><br>
+    KEPT<br>
+    blur 528.58 &middot; bright 81.77<br>
+    dark 0.4547 &middot; blown 0.0126
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="401.98" data-bright="98.7"
+     data-id="1927020987788155_B">
+  <a href="image_cubing/cubes/1927020987788155_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1927020987788155_B.jpg" alt="1927020987788155_B"></a>
+  <div class="meta">
+    <b>1927020987788155_B</b><br>
+    KEPT<br>
+    blur 401.98 &middot; bright 98.7<br>
+    dark 0.2986 &middot; blown 0.0035
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="681.96" data-bright="100.37"
+     data-id="1927020987788155_F">
+  <a href="image_cubing/cubes/1927020987788155_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1927020987788155_F.jpg" alt="1927020987788155_F"></a>
+  <div class="meta">
+    <b>1927020987788155_F</b><br>
+    KEPT<br>
+    blur 681.96 &middot; bright 100.37<br>
+    dark 0.2467 &middot; blown 0.0192
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="498.53" data-bright="109.8"
+     data-id="1967020507115618_B">
+  <a href="image_cubing/cubes/1967020507115618_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1967020507115618_B.jpg" alt="1967020507115618_B"></a>
+  <div class="meta">
+    <b>1967020507115618_B</b><br>
+    KEPT<br>
+    blur 498.53 &middot; bright 109.8<br>
+    dark 0.1702 &middot; blown 0.0197
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="537.78" data-bright="73.57"
+     data-id="1967020507115618_F">
+  <a href="image_cubing/cubes/1967020507115618_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/1967020507115618_F.jpg" alt="1967020507115618_F"></a>
+  <div class="meta">
+    <b>1967020507115618_F</b><br>
+    KEPT<br>
+    blur 537.78 &middot; bright 73.57<br>
+    dark 0.3617 &middot; blown 0.0
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="647.68" data-bright="117.69"
+     data-id="2117221032064581_B">
+  <a href="image_cubing/cubes/2117221032064581_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/2117221032064581_B.jpg" alt="2117221032064581_B"></a>
+  <div class="meta">
+    <b>2117221032064581_B</b><br>
+    KEPT<br>
+    blur 647.68 &middot; bright 117.69<br>
+    dark 0.2251 &middot; blown 0.0178
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="406.59" data-bright="83.58"
+     data-id="2117221032064581_F">
+  <a href="image_cubing/cubes/2117221032064581_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/2117221032064581_F.jpg" alt="2117221032064581_F"></a>
+  <div class="meta">
+    <b>2117221032064581_F</b><br>
+    KEPT<br>
+    blur 406.59 &middot; bright 83.58<br>
+    dark 0.2807 &middot; blown 0.0
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="811.86" data-bright="111.13"
+     data-id="2282341245499396_B">
+  <a href="image_cubing/cubes/2282341245499396_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/2282341245499396_B.jpg" alt="2282341245499396_B"></a>
+  <div class="meta">
+    <b>2282341245499396_B</b><br>
+    KEPT<br>
+    blur 811.86 &middot; bright 111.13<br>
+    dark 0.2112 &middot; blown 0.0866
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="876.96" data-bright="104.44"
+     data-id="2282341245499396_F">
+  <a href="image_cubing/cubes/2282341245499396_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/2282341245499396_F.jpg" alt="2282341245499396_F"></a>
+  <div class="meta">
+    <b>2282341245499396_F</b><br>
+    KEPT<br>
+    blur 876.96 &middot; bright 104.44<br>
+    dark 0.1571 &middot; blown 0.0099
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="592.04" data-bright="124.02"
+     data-id="2317745235248610_B">
+  <a href="image_cubing/cubes/2317745235248610_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/2317745235248610_B.jpg" alt="2317745235248610_B"></a>
+  <div class="meta">
+    <b>2317745235248610_B</b><br>
+    KEPT<br>
+    blur 592.04 &middot; bright 124.02<br>
+    dark 0.0467 &middot; blown 0.0982
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="540.93" data-bright="92.77"
+     data-id="2317745235248610_F">
+  <a href="image_cubing/cubes/2317745235248610_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/2317745235248610_F.jpg" alt="2317745235248610_F"></a>
+  <div class="meta">
+    <b>2317745235248610_F</b><br>
+    KEPT<br>
+    blur 540.93 &middot; bright 92.77<br>
+    dark 0.2641 &middot; blown 0.0054
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="990.89" data-bright="115.01"
+     data-id="2622851767915636_B">
+  <a href="image_cubing/cubes/2622851767915636_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/2622851767915636_B.jpg" alt="2622851767915636_B"></a>
+  <div class="meta">
+    <b>2622851767915636_B</b><br>
+    KEPT<br>
+    blur 990.89 &middot; bright 115.01<br>
+    dark 0.0895 &middot; blown 0.0575
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="563.28" data-bright="109.09"
+     data-id="2622851767915636_F">
+  <a href="image_cubing/cubes/2622851767915636_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/2622851767915636_F.jpg" alt="2622851767915636_F"></a>
+  <div class="meta">
+    <b>2622851767915636_F</b><br>
+    KEPT<br>
+    blur 563.28 &middot; bright 109.09<br>
+    dark 0.1614 &middot; blown 0.0082
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="515.37" data-bright="98.4"
+     data-id="2931874710325953_B">
+  <a href="image_cubing/cubes/2931874710325953_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/2931874710325953_B.jpg" alt="2931874710325953_B"></a>
+  <div class="meta">
+    <b>2931874710325953_B</b><br>
+    KEPT<br>
+    blur 515.37 &middot; bright 98.4<br>
+    dark 0.2966 &middot; blown 0.0178
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="700.19" data-bright="92.8"
+     data-id="2931874710325953_F">
+  <a href="image_cubing/cubes/2931874710325953_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/2931874710325953_F.jpg" alt="2931874710325953_F"></a>
+  <div class="meta">
+    <b>2931874710325953_F</b><br>
+    KEPT<br>
+    blur 700.19 &middot; bright 92.8<br>
+    dark 0.107 &middot; blown 0.0
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="760.57" data-bright="91.81"
+     data-id="3856332934620527_B">
+  <a href="image_cubing/cubes/3856332934620527_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3856332934620527_B.jpg" alt="3856332934620527_B"></a>
+  <div class="meta">
+    <b>3856332934620527_B</b><br>
+    KEPT<br>
+    blur 760.57 &middot; bright 91.81<br>
+    dark 0.3913 &middot; blown 0.1032
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1228.58" data-bright="83.29"
+     data-id="3856332934620527_F">
+  <a href="image_cubing/cubes/3856332934620527_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3856332934620527_F.jpg" alt="3856332934620527_F"></a>
+  <div class="meta">
+    <b>3856332934620527_F</b><br>
+    KEPT<br>
+    blur 1228.58 &middot; bright 83.29<br>
+    dark 0.2177 &middot; blown 0.0293
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="896.93" data-bright="91.94"
+     data-id="3924754881178707_B">
+  <a href="image_cubing/cubes/3924754881178707_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3924754881178707_B.jpg" alt="3924754881178707_B"></a>
+  <div class="meta">
+    <b>3924754881178707_B</b><br>
+    KEPT<br>
+    blur 896.93 &middot; bright 91.94<br>
+    dark 0.3525 &middot; blown 0.0034
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="486.52" data-bright="84.52"
+     data-id="3924754881178707_F">
+  <a href="image_cubing/cubes/3924754881178707_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3924754881178707_F.jpg" alt="3924754881178707_F"></a>
+  <div class="meta">
+    <b>3924754881178707_F</b><br>
+    KEPT<br>
+    blur 486.52 &middot; bright 84.52<br>
+    dark 0.3474 &middot; blown 0.0133
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1174.77" data-bright="111.61"
+     data-id="3972229989719711_B">
+  <a href="image_cubing/cubes/3972229989719711_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3972229989719711_B.jpg" alt="3972229989719711_B"></a>
+  <div class="meta">
+    <b>3972229989719711_B</b><br>
+    KEPT<br>
+    blur 1174.77 &middot; bright 111.61<br>
+    dark 0.2365 &middot; blown 0.1084
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1177.42" data-bright="88.4"
+     data-id="3972229989719711_F">
+  <a href="image_cubing/cubes/3972229989719711_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3972229989719711_F.jpg" alt="3972229989719711_F"></a>
+  <div class="meta">
+    <b>3972229989719711_F</b><br>
+    KEPT<br>
+    blur 1177.42 &middot; bright 88.4<br>
+    dark 0.2489 &middot; blown 0.0272
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="729.39" data-bright="112.48"
+     data-id="3978807499110248_B">
+  <a href="image_cubing/cubes/3978807499110248_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3978807499110248_B.jpg" alt="3978807499110248_B"></a>
+  <div class="meta">
+    <b>3978807499110248_B</b><br>
+    KEPT<br>
+    blur 729.39 &middot; bright 112.48<br>
+    dark 0.2304 &middot; blown 0.0493
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="499.26" data-bright="90.88"
+     data-id="3978807499110248_F">
+  <a href="image_cubing/cubes/3978807499110248_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3978807499110248_F.jpg" alt="3978807499110248_F"></a>
+  <div class="meta">
+    <b>3978807499110248_F</b><br>
+    KEPT<br>
+    blur 499.26 &middot; bright 90.88<br>
+    dark 0.3436 &middot; blown 0.0841
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="711.93" data-bright="93.74"
+     data-id="3981376955417658_B">
+  <a href="image_cubing/cubes/3981376955417658_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3981376955417658_B.jpg" alt="3981376955417658_B"></a>
+  <div class="meta">
+    <b>3981376955417658_B</b><br>
+    KEPT<br>
+    blur 711.93 &middot; bright 93.74<br>
+    dark 0.1526 &middot; blown 0.0319
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="643.51" data-bright="67.05"
+     data-id="3981376955417658_F">
+  <a href="image_cubing/cubes/3981376955417658_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3981376955417658_F.jpg" alt="3981376955417658_F"></a>
+  <div class="meta">
+    <b>3981376955417658_F</b><br>
+    KEPT<br>
+    blur 643.51 &middot; bright 67.05<br>
+    dark 0.4025 &middot; blown 0.0205
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="561.42" data-bright="84.85"
+     data-id="3993325974322222_B">
+  <a href="image_cubing/cubes/3993325974322222_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3993325974322222_B.jpg" alt="3993325974322222_B"></a>
+  <div class="meta">
+    <b>3993325974322222_B</b><br>
+    KEPT<br>
+    blur 561.42 &middot; bright 84.85<br>
+    dark 0.2182 &middot; blown 0.0268
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="576.02" data-bright="119.81"
+     data-id="3993325974322222_F">
+  <a href="image_cubing/cubes/3993325974322222_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/3993325974322222_F.jpg" alt="3993325974322222_F"></a>
+  <div class="meta">
+    <b>3993325974322222_F</b><br>
+    KEPT<br>
+    blur 576.02 &middot; bright 119.81<br>
+    dark 0.1243 &middot; blown 0.0279
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="647.83" data-bright="105.92"
+     data-id="438563322525694_B">
+  <a href="image_cubing/cubes/438563322525694_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/438563322525694_B.jpg" alt="438563322525694_B"></a>
+  <div class="meta">
+    <b>438563322525694_B</b><br>
+    KEPT<br>
+    blur 647.83 &middot; bright 105.92<br>
+    dark 0.165 &middot; blown 0.0649
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="679.61" data-bright="90.55"
+     data-id="438563322525694_F">
+  <a href="image_cubing/cubes/438563322525694_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/438563322525694_F.jpg" alt="438563322525694_F"></a>
+  <div class="meta">
+    <b>438563322525694_F</b><br>
+    KEPT<br>
+    blur 679.61 &middot; bright 90.55<br>
+    dark 0.3653 &middot; blown 0.0098
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="873.56" data-bright="80.61"
+     data-id="454505154191784_B">
+  <a href="image_cubing/cubes/454505154191784_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/454505154191784_B.jpg" alt="454505154191784_B"></a>
+  <div class="meta">
+    <b>454505154191784_B</b><br>
+    KEPT<br>
+    blur 873.56 &middot; bright 80.61<br>
+    dark 0.3686 &middot; blown 0.0108
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="448.68" data-bright="94.51"
+     data-id="454505154191784_F">
+  <a href="image_cubing/cubes/454505154191784_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/454505154191784_F.jpg" alt="454505154191784_F"></a>
+  <div class="meta">
+    <b>454505154191784_F</b><br>
+    KEPT<br>
+    blur 448.68 &middot; bright 94.51<br>
+    dark 0.326 &middot; blown 0.0372
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="794.53" data-bright="121.28"
+     data-id="458182777134920_B">
+  <a href="image_cubing/cubes/458182777134920_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/458182777134920_B.jpg" alt="458182777134920_B"></a>
+  <div class="meta">
+    <b>458182777134920_B</b><br>
+    KEPT<br>
+    blur 794.53 &middot; bright 121.28<br>
+    dark 0.1716 &middot; blown 0.1311
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="981.41" data-bright="50.04"
+     data-id="458182777134920_F">
+  <a href="image_cubing/cubes/458182777134920_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/458182777134920_F.jpg" alt="458182777134920_F"></a>
+  <div class="meta">
+    <b>458182777134920_F</b><br>
+    DROPPED: dark<br>
+    blur 981.41 &middot; bright 50.04<br>
+    dark 0.5478 &middot; blown 0.0285
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="489.1" data-bright="91.45"
+     data-id="458813320605854_B">
+  <a href="image_cubing/cubes/458813320605854_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/458813320605854_B.jpg" alt="458813320605854_B"></a>
+  <div class="meta">
+    <b>458813320605854_B</b><br>
+    KEPT<br>
+    blur 489.1 &middot; bright 91.45<br>
+    dark 0.344 &middot; blown 0.0064
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="711.13" data-bright="93.3"
+     data-id="458813320605854_F">
+  <a href="image_cubing/cubes/458813320605854_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/458813320605854_F.jpg" alt="458813320605854_F"></a>
+  <div class="meta">
+    <b>458813320605854_F</b><br>
+    KEPT<br>
+    blur 711.13 &middot; bright 93.3<br>
+    dark 0.1165 &middot; blown 0.0009
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="817.86" data-bright="109.21"
+     data-id="473219012148868_B">
+  <a href="image_cubing/cubes/473219012148868_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/473219012148868_B.jpg" alt="473219012148868_B"></a>
+  <div class="meta">
+    <b>473219012148868_B</b><br>
+    KEPT<br>
+    blur 817.86 &middot; bright 109.21<br>
+    dark 0.122 &middot; blown 0.0477
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="511.05" data-bright="38.12"
+     data-id="473219012148868_F">
+  <a href="image_cubing/cubes/473219012148868_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/473219012148868_F.jpg" alt="473219012148868_F"></a>
+  <div class="meta">
+    <b>473219012148868_F</b><br>
+    DROPPED: dark<br>
+    blur 511.05 &middot; bright 38.12<br>
+    dark 0.5811 &middot; blown 0.0
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="885.21" data-bright="107.78"
+     data-id="483318888115904_B">
+  <a href="image_cubing/cubes/483318888115904_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/483318888115904_B.jpg" alt="483318888115904_B"></a>
+  <div class="meta">
+    <b>483318888115904_B</b><br>
+    KEPT<br>
+    blur 885.21 &middot; bright 107.78<br>
+    dark 0.1805 &middot; blown 0.0545
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="712.28" data-bright="97.45"
+     data-id="483318888115904_F">
+  <a href="image_cubing/cubes/483318888115904_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/483318888115904_F.jpg" alt="483318888115904_F"></a>
+  <div class="meta">
+    <b>483318888115904_F</b><br>
+    KEPT<br>
+    blur 712.28 &middot; bright 97.45<br>
+    dark 0.242 &middot; blown 0.0119
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="578.49" data-bright="67.47"
+     data-id="486244420742204_B">
+  <a href="image_cubing/cubes/486244420742204_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/486244420742204_B.jpg" alt="486244420742204_B"></a>
+  <div class="meta">
+    <b>486244420742204_B</b><br>
+    KEPT<br>
+    blur 578.49 &middot; bright 67.47<br>
+    dark 0.4757 &middot; blown 0.0016
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="657.35" data-bright="96.95"
+     data-id="486244420742204_F">
+  <a href="image_cubing/cubes/486244420742204_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/486244420742204_F.jpg" alt="486244420742204_F"></a>
+  <div class="meta">
+    <b>486244420742204_F</b><br>
+    KEPT<br>
+    blur 657.35 &middot; bright 96.95<br>
+    dark 0.2922 &middot; blown 0.0219
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="512.94" data-bright="118.99"
+     data-id="487829873912416_B">
+  <a href="image_cubing/cubes/487829873912416_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/487829873912416_B.jpg" alt="487829873912416_B"></a>
+  <div class="meta">
+    <b>487829873912416_B</b><br>
+    KEPT<br>
+    blur 512.94 &middot; bright 118.99<br>
+    dark 0.2021 &middot; blown 0.0847
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="657.86" data-bright="102.31"
+     data-id="487829873912416_F">
+  <a href="image_cubing/cubes/487829873912416_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/487829873912416_F.jpg" alt="487829873912416_F"></a>
+  <div class="meta">
+    <b>487829873912416_F</b><br>
+    KEPT<br>
+    blur 657.86 &middot; bright 102.31<br>
+    dark 0.1633 &middot; blown 0.0092
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="418.8" data-bright="118.52"
+     data-id="489205617542326_B">
+  <a href="image_cubing/cubes/489205617542326_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/489205617542326_B.jpg" alt="489205617542326_B"></a>
+  <div class="meta">
+    <b>489205617542326_B</b><br>
+    KEPT<br>
+    blur 418.8 &middot; bright 118.52<br>
+    dark 0.1606 &middot; blown 0.0526
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="974.49" data-bright="53.33"
+     data-id="489205617542326_F">
+  <a href="image_cubing/cubes/489205617542326_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/489205617542326_F.jpg" alt="489205617542326_F"></a>
+  <div class="meta">
+    <b>489205617542326_F</b><br>
+    DROPPED: dark<br>
+    blur 974.49 &middot; bright 53.33<br>
+    dark 0.5045 &middot; blown 0.0002
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="454.64" data-bright="96.83"
+     data-id="498800139354302_B">
+  <a href="image_cubing/cubes/498800139354302_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/498800139354302_B.jpg" alt="498800139354302_B"></a>
+  <div class="meta">
+    <b>498800139354302_B</b><br>
+    KEPT<br>
+    blur 454.64 &middot; bright 96.83<br>
+    dark 0.2562 &middot; blown 0.0084
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="741.16" data-bright="93.05"
+     data-id="498800139354302_F">
+  <a href="image_cubing/cubes/498800139354302_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/498800139354302_F.jpg" alt="498800139354302_F"></a>
+  <div class="meta">
+    <b>498800139354302_F</b><br>
+    KEPT<br>
+    blur 741.16 &middot; bright 93.05<br>
+    dark 0.1658 &middot; blown 0.0225
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="488.98" data-bright="125.07"
+     data-id="513647521036150_B">
+  <a href="image_cubing/cubes/513647521036150_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/513647521036150_B.jpg" alt="513647521036150_B"></a>
+  <div class="meta">
+    <b>513647521036150_B</b><br>
+    KEPT<br>
+    blur 488.98 &middot; bright 125.07<br>
+    dark 0.1407 &middot; blown 0.0679
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="539.24" data-bright="92.67"
+     data-id="513647521036150_F">
+  <a href="image_cubing/cubes/513647521036150_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/513647521036150_F.jpg" alt="513647521036150_F"></a>
+  <div class="meta">
+    <b>513647521036150_F</b><br>
+    KEPT<br>
+    blur 539.24 &middot; bright 92.67<br>
+    dark 0.157 &middot; blown 0.0001
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="555.16" data-bright="113.35"
+     data-id="514301204300228_B">
+  <a href="image_cubing/cubes/514301204300228_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/514301204300228_B.jpg" alt="514301204300228_B"></a>
+  <div class="meta">
+    <b>514301204300228_B</b><br>
+    KEPT<br>
+    blur 555.16 &middot; bright 113.35<br>
+    dark 0.1396 &middot; blown 0.1091
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="546.8" data-bright="101.16"
+     data-id="514301204300228_F">
+  <a href="image_cubing/cubes/514301204300228_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/514301204300228_F.jpg" alt="514301204300228_F"></a>
+  <div class="meta">
+    <b>514301204300228_F</b><br>
+    KEPT<br>
+    blur 546.8 &middot; bright 101.16<br>
+    dark 0.2739 &middot; blown 0.0164
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="449.84" data-bright="105.44"
+     data-id="532480036439763_B">
+  <a href="image_cubing/cubes/532480036439763_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/532480036439763_B.jpg" alt="532480036439763_B"></a>
+  <div class="meta">
+    <b>532480036439763_B</b><br>
+    KEPT<br>
+    blur 449.84 &middot; bright 105.44<br>
+    dark 0.1654 &middot; blown 0.0711
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="628.16" data-bright="75.1"
+     data-id="532480036439763_F">
+  <a href="image_cubing/cubes/532480036439763_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/532480036439763_F.jpg" alt="532480036439763_F"></a>
+  <div class="meta">
+    <b>532480036439763_F</b><br>
+    KEPT<br>
+    blur 628.16 &middot; bright 75.1<br>
+    dark 0.4488 &middot; blown 0.0149
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="647.72" data-bright="87.62"
+     data-id="541570892215053_B">
+  <a href="image_cubing/cubes/541570892215053_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/541570892215053_B.jpg" alt="541570892215053_B"></a>
+  <div class="meta">
+    <b>541570892215053_B</b><br>
+    KEPT<br>
+    blur 647.72 &middot; bright 87.62<br>
+    dark 0.2178 &middot; blown 0.0057
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="708.63" data-bright="82.4"
+     data-id="541570892215053_F">
+  <a href="image_cubing/cubes/541570892215053_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/541570892215053_F.jpg" alt="541570892215053_F"></a>
+  <div class="meta">
+    <b>541570892215053_F</b><br>
+    KEPT<br>
+    blur 708.63 &middot; bright 82.4<br>
+    dark 0.3068 &middot; blown 0.0296
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="447.82" data-bright="93.19"
+     data-id="556042377427699_B">
+  <a href="image_cubing/cubes/556042377427699_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/556042377427699_B.jpg" alt="556042377427699_B"></a>
+  <div class="meta">
+    <b>556042377427699_B</b><br>
+    KEPT<br>
+    blur 447.82 &middot; bright 93.19<br>
+    dark 0.1706 &middot; blown 0.0022
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="793.3" data-bright="75.34"
+     data-id="556042377427699_F">
+  <a href="image_cubing/cubes/556042377427699_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/556042377427699_F.jpg" alt="556042377427699_F"></a>
+  <div class="meta">
+    <b>556042377427699_F</b><br>
+    KEPT<br>
+    blur 793.3 &middot; bright 75.34<br>
+    dark 0.4311 &middot; blown 0.0259
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="931.7" data-bright="84.12"
+     data-id="563916239861476_B">
+  <a href="image_cubing/cubes/563916239861476_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/563916239861476_B.jpg" alt="563916239861476_B"></a>
+  <div class="meta">
+    <b>563916239861476_B</b><br>
+    KEPT<br>
+    blur 931.7 &middot; bright 84.12<br>
+    dark 0.2793 &middot; blown 0.0462
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="1594.04" data-bright="55.79"
+     data-id="563916239861476_F">
+  <a href="image_cubing/cubes/563916239861476_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/563916239861476_F.jpg" alt="563916239861476_F"></a>
+  <div class="meta">
+    <b>563916239861476_F</b><br>
+    DROPPED: dark<br>
+    blur 1594.04 &middot; bright 55.79<br>
+    dark 0.5972 &middot; blown 0.0196
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="545.68" data-bright="103.29"
+     data-id="574008305488867_B">
+  <a href="image_cubing/cubes/574008305488867_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/574008305488867_B.jpg" alt="574008305488867_B"></a>
+  <div class="meta">
+    <b>574008305488867_B</b><br>
+    KEPT<br>
+    blur 545.68 &middot; bright 103.29<br>
+    dark 0.2272 &middot; blown 0.0637
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="731.49" data-bright="34.77"
+     data-id="574008305488867_F">
+  <a href="image_cubing/cubes/574008305488867_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/574008305488867_F.jpg" alt="574008305488867_F"></a>
+  <div class="meta">
+    <b>574008305488867_F</b><br>
+    DROPPED: dark<br>
+    blur 731.49 &middot; bright 34.77<br>
+    dark 0.6777 &middot; blown 0.0008
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="608.47" data-bright="95.21"
+     data-id="577556055062134_B">
+  <a href="image_cubing/cubes/577556055062134_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/577556055062134_B.jpg" alt="577556055062134_B"></a>
+  <div class="meta">
+    <b>577556055062134_B</b><br>
+    KEPT<br>
+    blur 608.47 &middot; bright 95.21<br>
+    dark 0.1781 &middot; blown 0.0072
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="501.98" data-bright="81.07"
+     data-id="577556055062134_F">
+  <a href="image_cubing/cubes/577556055062134_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/577556055062134_F.jpg" alt="577556055062134_F"></a>
+  <div class="meta">
+    <b>577556055062134_F</b><br>
+    KEPT<br>
+    blur 501.98 &middot; bright 81.07<br>
+    dark 0.384 &middot; blown 0.0446
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="426.49" data-bright="72.97"
+     data-id="577785048297615_B">
+  <a href="image_cubing/cubes/577785048297615_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/577785048297615_B.jpg" alt="577785048297615_B"></a>
+  <div class="meta">
+    <b>577785048297615_B</b><br>
+    KEPT<br>
+    blur 426.49 &middot; bright 72.97<br>
+    dark 0.3194 &middot; blown 0.003
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="625.84" data-bright="39.81"
+     data-id="577785048297615_F">
+  <a href="image_cubing/cubes/577785048297615_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/577785048297615_F.jpg" alt="577785048297615_F"></a>
+  <div class="meta">
+    <b>577785048297615_F</b><br>
+    DROPPED: dark<br>
+    blur 625.84 &middot; bright 39.81<br>
+    dark 0.6241 &middot; blown 0.0024
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="541.92" data-bright="102.86"
+     data-id="579439141605318_B">
+  <a href="image_cubing/cubes/579439141605318_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/579439141605318_B.jpg" alt="579439141605318_B"></a>
+  <div class="meta">
+    <b>579439141605318_B</b><br>
+    KEPT<br>
+    blur 541.92 &middot; bright 102.86<br>
+    dark 0.1966 &middot; blown 0.0728
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="645.18" data-bright="92.31"
+     data-id="579439141605318_F">
+  <a href="image_cubing/cubes/579439141605318_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/579439141605318_F.jpg" alt="579439141605318_F"></a>
+  <div class="meta">
+    <b>579439141605318_F</b><br>
+    KEPT<br>
+    blur 645.18 &middot; bright 92.31<br>
+    dark 0.3771 &middot; blown 0.017
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="352.49" data-bright="79.81"
+     data-id="582202047752974_B">
+  <a href="image_cubing/cubes/582202047752974_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/582202047752974_B.jpg" alt="582202047752974_B"></a>
+  <div class="meta">
+    <b>582202047752974_B</b><br>
+    KEPT<br>
+    blur 352.49 &middot; bright 79.81<br>
+    dark 0.2863 &middot; blown 0.0
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="454.58" data-bright="112.8"
+     data-id="582202047752974_F">
+  <a href="image_cubing/cubes/582202047752974_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/582202047752974_F.jpg" alt="582202047752974_F"></a>
+  <div class="meta">
+    <b>582202047752974_F</b><br>
+    KEPT<br>
+    blur 454.58 &middot; bright 112.8<br>
+    dark 0.1757 &middot; blown 0.0367
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="509.83" data-bright="88.6"
+     data-id="583014521005419_B">
+  <a href="image_cubing/cubes/583014521005419_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/583014521005419_B.jpg" alt="583014521005419_B"></a>
+  <div class="meta">
+    <b>583014521005419_B</b><br>
+    KEPT<br>
+    blur 509.83 &middot; bright 88.6<br>
+    dark 0.1954 &middot; blown 0.0128
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="999.81" data-bright="113.54"
+     data-id="583014521005419_F">
+  <a href="image_cubing/cubes/583014521005419_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/583014521005419_F.jpg" alt="583014521005419_F"></a>
+  <div class="meta">
+    <b>583014521005419_F</b><br>
+    KEPT<br>
+    blur 999.81 &middot; bright 113.54<br>
+    dark 0.1614 &middot; blown 0.0306
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="593.31" data-bright="110.32"
+     data-id="585199840957516_B">
+  <a href="image_cubing/cubes/585199840957516_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/585199840957516_B.jpg" alt="585199840957516_B"></a>
+  <div class="meta">
+    <b>585199840957516_B</b><br>
+    KEPT<br>
+    blur 593.31 &middot; bright 110.32<br>
+    dark 0.1189 &middot; blown 0.072
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="773.81" data-bright="62.04"
+     data-id="585199840957516_F">
+  <a href="image_cubing/cubes/585199840957516_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/585199840957516_F.jpg" alt="585199840957516_F"></a>
+  <div class="meta">
+    <b>585199840957516_F</b><br>
+    DROPPED: dark<br>
+    blur 773.81 &middot; bright 62.04<br>
+    dark 0.5309 &middot; blown 0.0126
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="550.72" data-bright="100.34"
+     data-id="591440053849009_B">
+  <a href="image_cubing/cubes/591440053849009_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/591440053849009_B.jpg" alt="591440053849009_B"></a>
+  <div class="meta">
+    <b>591440053849009_B</b><br>
+    KEPT<br>
+    blur 550.72 &middot; bright 100.34<br>
+    dark 0.139 &middot; blown 0.0241
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="846.23" data-bright="105.87"
+     data-id="591440053849009_F">
+  <a href="image_cubing/cubes/591440053849009_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/591440053849009_F.jpg" alt="591440053849009_F"></a>
+  <div class="meta">
+    <b>591440053849009_F</b><br>
+    KEPT<br>
+    blur 846.23 &middot; bright 105.87<br>
+    dark 0.3076 &middot; blown 0.0329
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="419.76" data-bright="103.65"
+     data-id="596190553163937_B">
+  <a href="image_cubing/cubes/596190553163937_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/596190553163937_B.jpg" alt="596190553163937_B"></a>
+  <div class="meta">
+    <b>596190553163937_B</b><br>
+    KEPT<br>
+    blur 419.76 &middot; bright 103.65<br>
+    dark 0.2466 &middot; blown 0.0654
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="562.99" data-bright="74.93"
+     data-id="596190553163937_F">
+  <a href="image_cubing/cubes/596190553163937_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/596190553163937_F.jpg" alt="596190553163937_F"></a>
+  <div class="meta">
+    <b>596190553163937_F</b><br>
+    KEPT<br>
+    blur 562.99 &middot; bright 74.93<br>
+    dark 0.4826 &middot; blown 0.0137
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="451.19" data-bright="102.73"
+     data-id="596394106086375_B">
+  <a href="image_cubing/cubes/596394106086375_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/596394106086375_B.jpg" alt="596394106086375_B"></a>
+  <div class="meta">
+    <b>596394106086375_B</b><br>
+    KEPT<br>
+    blur 451.19 &middot; bright 102.73<br>
+    dark 0.2328 &middot; blown 0.033
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="776.96" data-bright="42.09"
+     data-id="596394106086375_F">
+  <a href="image_cubing/cubes/596394106086375_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/596394106086375_F.jpg" alt="596394106086375_F"></a>
+  <div class="meta">
+    <b>596394106086375_F</b><br>
+    DROPPED: dark<br>
+    blur 776.96 &middot; bright 42.09<br>
+    dark 0.5719 &middot; blown 0.0004
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="686.75" data-bright="132.05"
+     data-id="598343729270013_B">
+  <a href="image_cubing/cubes/598343729270013_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/598343729270013_B.jpg" alt="598343729270013_B"></a>
+  <div class="meta">
+    <b>598343729270013_B</b><br>
+    KEPT<br>
+    blur 686.75 &middot; bright 132.05<br>
+    dark 0.0765 &middot; blown 0.0767
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="802.67" data-bright="53.12"
+     data-id="598343729270013_F">
+  <a href="image_cubing/cubes/598343729270013_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/598343729270013_F.jpg" alt="598343729270013_F"></a>
+  <div class="meta">
+    <b>598343729270013_F</b><br>
+    KEPT<br>
+    blur 802.67 &middot; bright 53.12<br>
+    dark 0.4434 &middot; blown 0.0001
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="677.51" data-bright="116.09"
+     data-id="604788692015028_B">
+  <a href="image_cubing/cubes/604788692015028_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/604788692015028_B.jpg" alt="604788692015028_B"></a>
+  <div class="meta">
+    <b>604788692015028_B</b><br>
+    KEPT<br>
+    blur 677.51 &middot; bright 116.09<br>
+    dark 0.0878 &middot; blown 0.0777
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="848.61" data-bright="52.26"
+     data-id="604788692015028_F">
+  <a href="image_cubing/cubes/604788692015028_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/604788692015028_F.jpg" alt="604788692015028_F"></a>
+  <div class="meta">
+    <b>604788692015028_F</b><br>
+    DROPPED: dark<br>
+    blur 848.61 &middot; bright 52.26<br>
+    dark 0.5573 &middot; blown 0.0085
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="430.57" data-bright="110.16"
+     data-id="608267968523565_B">
+  <a href="image_cubing/cubes/608267968523565_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/608267968523565_B.jpg" alt="608267968523565_B"></a>
+  <div class="meta">
+    <b>608267968523565_B</b><br>
+    KEPT<br>
+    blur 430.57 &middot; bright 110.16<br>
+    dark 0.1632 &middot; blown 0.0646
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="624.87" data-bright="101.09"
+     data-id="608267968523565_F">
+  <a href="image_cubing/cubes/608267968523565_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/608267968523565_F.jpg" alt="608267968523565_F"></a>
+  <div class="meta">
+    <b>608267968523565_F</b><br>
+    KEPT<br>
+    blur 624.87 &middot; bright 101.09<br>
+    dark 0.3198 &middot; blown 0.0118
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="435.53" data-bright="85.58"
+     data-id="609003248305730_B">
+  <a href="image_cubing/cubes/609003248305730_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/609003248305730_B.jpg" alt="609003248305730_B"></a>
+  <div class="meta">
+    <b>609003248305730_B</b><br>
+    KEPT<br>
+    blur 435.53 &middot; bright 85.58<br>
+    dark 0.2844 &middot; blown 0.0187
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="476.71" data-bright="30.4"
+     data-id="609003248305730_F">
+  <a href="image_cubing/cubes/609003248305730_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/609003248305730_F.jpg" alt="609003248305730_F"></a>
+  <div class="meta">
+    <b>609003248305730_F</b><br>
+    DROPPED: dark<br>
+    blur 476.71 &middot; bright 30.4<br>
+    dark 0.7311 &middot; blown 0.0
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="543.24" data-bright="94.11"
+     data-id="611450181441601_B">
+  <a href="image_cubing/cubes/611450181441601_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/611450181441601_B.jpg" alt="611450181441601_B"></a>
+  <div class="meta">
+    <b>611450181441601_B</b><br>
+    KEPT<br>
+    blur 543.24 &middot; bright 94.11<br>
+    dark 0.1759 &middot; blown 0.0217
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="1483.91" data-bright="49.56"
+     data-id="611450181441601_F">
+  <a href="image_cubing/cubes/611450181441601_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/611450181441601_F.jpg" alt="611450181441601_F"></a>
+  <div class="meta">
+    <b>611450181441601_F</b><br>
+    DROPPED: dark<br>
+    blur 1483.91 &middot; bright 49.56<br>
+    dark 0.5514 &middot; blown 0.0013
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="731.31" data-bright="107.93"
+     data-id="620985300348628_B">
+  <a href="image_cubing/cubes/620985300348628_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/620985300348628_B.jpg" alt="620985300348628_B"></a>
+  <div class="meta">
+    <b>620985300348628_B</b><br>
+    KEPT<br>
+    blur 731.31 &middot; bright 107.93<br>
+    dark 0.2043 &middot; blown 0.06
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="1263.11" data-bright="53.78"
+     data-id="620985300348628_F">
+  <a href="image_cubing/cubes/620985300348628_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/620985300348628_F.jpg" alt="620985300348628_F"></a>
+  <div class="meta">
+    <b>620985300348628_F</b><br>
+    DROPPED: dark<br>
+    blur 1263.11 &middot; bright 53.78<br>
+    dark 0.5059 &middot; blown 0.0073
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="486.42" data-bright="103.53"
+     data-id="663189999569514_B">
+  <a href="image_cubing/cubes/663189999569514_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/663189999569514_B.jpg" alt="663189999569514_B"></a>
+  <div class="meta">
+    <b>663189999569514_B</b><br>
+    KEPT<br>
+    blur 486.42 &middot; bright 103.53<br>
+    dark 0.1542 &middot; blown 0.0576
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="572.83" data-bright="98.34"
+     data-id="663189999569514_F">
+  <a href="image_cubing/cubes/663189999569514_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/663189999569514_F.jpg" alt="663189999569514_F"></a>
+  <div class="meta">
+    <b>663189999569514_F</b><br>
+    KEPT<br>
+    blur 572.83 &middot; bright 98.34<br>
+    dark 0.2811 &middot; blown 0.015
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="527.65" data-bright="93.08"
+     data-id="694166909663272_B">
+  <a href="image_cubing/cubes/694166909663272_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/694166909663272_B.jpg" alt="694166909663272_B"></a>
+  <div class="meta">
+    <b>694166909663272_B</b><br>
+    KEPT<br>
+    blur 527.65 &middot; bright 93.08<br>
+    dark 0.1696 &middot; blown 0.0198
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="957.6" data-bright="108.39"
+     data-id="694166909663272_F">
+  <a href="image_cubing/cubes/694166909663272_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/694166909663272_F.jpg" alt="694166909663272_F"></a>
+  <div class="meta">
+    <b>694166909663272_F</b><br>
+    KEPT<br>
+    blur 957.6 &middot; bright 108.39<br>
+    dark 0.2126 &middot; blown 0.0302
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="958.0" data-bright="107.4"
+     data-id="875412328001496_B">
+  <a href="image_cubing/cubes/875412328001496_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/875412328001496_B.jpg" alt="875412328001496_B"></a>
+  <div class="meta">
+    <b>875412328001496_B</b><br>
+    KEPT<br>
+    blur 958.0 &middot; bright 107.4<br>
+    dark 0.1653 &middot; blown 0.0703
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="693.91" data-bright="103.13"
+     data-id="875412328001496_F">
+  <a href="image_cubing/cubes/875412328001496_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/875412328001496_F.jpg" alt="875412328001496_F"></a>
+  <div class="meta">
+    <b>875412328001496_F</b><br>
+    KEPT<br>
+    blur 693.91 &middot; bright 103.13<br>
+    dark 0.2545 &middot; blown 0.0132
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="440.05" data-bright="87.05"
+     data-id="8887580611296949_B">
+  <a href="image_cubing/cubes/8887580611296949_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/8887580611296949_B.jpg" alt="8887580611296949_B"></a>
+  <div class="meta">
+    <b>8887580611296949_B</b><br>
+    KEPT<br>
+    blur 440.05 &middot; bright 87.05<br>
+    dark 0.334 &middot; blown 0.0022
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="811.07" data-bright="97.22"
+     data-id="8887580611296949_F">
+  <a href="image_cubing/cubes/8887580611296949_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/8887580611296949_F.jpg" alt="8887580611296949_F"></a>
+  <div class="meta">
+    <b>8887580611296949_F</b><br>
+    KEPT<br>
+    blur 811.07 &middot; bright 97.22<br>
+    dark 0.1103 &middot; blown 0.0041
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="684.5" data-bright="84.19"
+     data-id="891521429862839_B">
+  <a href="image_cubing/cubes/891521429862839_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/891521429862839_B.jpg" alt="891521429862839_B"></a>
+  <div class="meta">
+    <b>891521429862839_B</b><br>
+    KEPT<br>
+    blur 684.5 &middot; bright 84.19<br>
+    dark 0.3078 &middot; blown 0.0452
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1421.37" data-bright="51.93"
+     data-id="891521429862839_F">
+  <a href="image_cubing/cubes/891521429862839_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/891521429862839_F.jpg" alt="891521429862839_F"></a>
+  <div class="meta">
+    <b>891521429862839_F</b><br>
+    KEPT<br>
+    blur 1421.37 &middot; bright 51.93<br>
+    dark 0.4785 &middot; blown 0.0026
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="968.99" data-bright="94.95"
+     data-id="894411066197023_B">
+  <a href="image_cubing/cubes/894411066197023_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/894411066197023_B.jpg" alt="894411066197023_B"></a>
+  <div class="meta">
+    <b>894411066197023_B</b><br>
+    KEPT<br>
+    blur 968.99 &middot; bright 94.95<br>
+    dark 0.26 &middot; blown 0.0638
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="1004.41" data-bright="55.18"
+     data-id="894411066197023_F">
+  <a href="image_cubing/cubes/894411066197023_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/894411066197023_F.jpg" alt="894411066197023_F"></a>
+  <div class="meta">
+    <b>894411066197023_F</b><br>
+    DROPPED: dark<br>
+    blur 1004.41 &middot; bright 55.18<br>
+    dark 0.5634 &middot; blown 0.0312
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="925.03" data-bright="115.06"
+     data-id="8971864972926142_B">
+  <a href="image_cubing/cubes/8971864972926142_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/8971864972926142_B.jpg" alt="8971864972926142_B"></a>
+  <div class="meta">
+    <b>8971864972926142_B</b><br>
+    KEPT<br>
+    blur 925.03 &middot; bright 115.06<br>
+    dark 0.1197 &middot; blown 0.092
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="728.42" data-bright="96.64"
+     data-id="8971864972926142_F">
+  <a href="image_cubing/cubes/8971864972926142_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/8971864972926142_F.jpg" alt="8971864972926142_F"></a>
+  <div class="meta">
+    <b>8971864972926142_F</b><br>
+    KEPT<br>
+    blur 728.42 &middot; bright 96.64<br>
+    dark 0.2722 &middot; blown 0.0131
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="990.72" data-bright="79.5"
+     data-id="8972474009513607_B">
+  <a href="image_cubing/cubes/8972474009513607_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/8972474009513607_B.jpg" alt="8972474009513607_B"></a>
+  <div class="meta">
+    <b>8972474009513607_B</b><br>
+    KEPT<br>
+    blur 990.72 &middot; bright 79.5<br>
+    dark 0.3092 &middot; blown 0.0283
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1914.93" data-bright="66.42"
+     data-id="8972474009513607_F">
+  <a href="image_cubing/cubes/8972474009513607_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/8972474009513607_F.jpg" alt="8972474009513607_F"></a>
+  <div class="meta">
+    <b>8972474009513607_F</b><br>
+    KEPT<br>
+    blur 1914.93 &middot; bright 66.42<br>
+    dark 0.4496 &middot; blown 0.0067
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="552.25" data-bright="100.19"
+     data-id="8978169378928325_B">
+  <a href="image_cubing/cubes/8978169378928325_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/8978169378928325_B.jpg" alt="8978169378928325_B"></a>
+  <div class="meta">
+    <b>8978169378928325_B</b><br>
+    KEPT<br>
+    blur 552.25 &middot; bright 100.19<br>
+    dark 0.1514 &middot; blown 0.0168
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1344.87" data-bright="63.61"
+     data-id="8978169378928325_F">
+  <a href="image_cubing/cubes/8978169378928325_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/8978169378928325_F.jpg" alt="8978169378928325_F"></a>
+  <div class="meta">
+    <b>8978169378928325_F</b><br>
+    KEPT<br>
+    blur 1344.87 &middot; bright 63.61<br>
+    dark 0.4838 &middot; blown 0.0058
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="988.73" data-bright="114.53"
+     data-id="9134649726593673_B">
+  <a href="image_cubing/cubes/9134649726593673_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/9134649726593673_B.jpg" alt="9134649726593673_B"></a>
+  <div class="meta">
+    <b>9134649726593673_B</b><br>
+    KEPT<br>
+    blur 988.73 &middot; bright 114.53<br>
+    dark 0.097 &middot; blown 0.0769
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="668.26" data-bright="104.6"
+     data-id="9134649726593673_F">
+  <a href="image_cubing/cubes/9134649726593673_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/9134649726593673_F.jpg" alt="9134649726593673_F"></a>
+  <div class="meta">
+    <b>9134649726593673_F</b><br>
+    KEPT<br>
+    blur 668.26 &middot; bright 104.6<br>
+    dark 0.1967 &middot; blown 0.011
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="556.74" data-bright="103.64"
+     data-id="916248370669467_B">
+  <a href="image_cubing/cubes/916248370669467_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/916248370669467_B.jpg" alt="916248370669467_B"></a>
+  <div class="meta">
+    <b>916248370669467_B</b><br>
+    KEPT<br>
+    blur 556.74 &middot; bright 103.64<br>
+    dark 0.1401 &middot; blown 0.0201
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1320.62" data-bright="79.0"
+     data-id="916248370669467_F">
+  <a href="image_cubing/cubes/916248370669467_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/916248370669467_F.jpg" alt="916248370669467_F"></a>
+  <div class="meta">
+    <b>916248370669467_F</b><br>
+    KEPT<br>
+    blur 1320.62 &middot; bright 79.0<br>
+    dark 0.419 &middot; blown 0.019
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1146.46" data-bright="102.84"
+     data-id="925118229341235_B">
+  <a href="image_cubing/cubes/925118229341235_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/925118229341235_B.jpg" alt="925118229341235_B"></a>
+  <div class="meta">
+    <b>925118229341235_B</b><br>
+    KEPT<br>
+    blur 1146.46 &middot; bright 102.84<br>
+    dark 0.3359 &middot; blown 0.0723
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="671.71" data-bright="75.14"
+     data-id="925118229341235_F">
+  <a href="image_cubing/cubes/925118229341235_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/925118229341235_F.jpg" alt="925118229341235_F"></a>
+  <div class="meta">
+    <b>925118229341235_F</b><br>
+    KEPT<br>
+    blur 671.71 &middot; bright 75.14<br>
+    dark 0.3605 &middot; blown 0.0002
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="535.49" data-bright="130.99"
+     data-id="934088915490397_B">
+  <a href="image_cubing/cubes/934088915490397_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/934088915490397_B.jpg" alt="934088915490397_B"></a>
+  <div class="meta">
+    <b>934088915490397_B</b><br>
+    KEPT<br>
+    blur 535.49 &middot; bright 130.99<br>
+    dark 0.0886 &middot; blown 0.0585
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="1102.54" data-bright="50.75"
+     data-id="934088915490397_F">
+  <a href="image_cubing/cubes/934088915490397_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/934088915490397_F.jpg" alt="934088915490397_F"></a>
+  <div class="meta">
+    <b>934088915490397_F</b><br>
+    DROPPED: dark<br>
+    blur 1102.54 &middot; bright 50.75<br>
+    dark 0.5644 &middot; blown 0.0005
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1034.89" data-bright="112.61"
+     data-id="939953958229943_B">
+  <a href="image_cubing/cubes/939953958229943_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/939953958229943_B.jpg" alt="939953958229943_B"></a>
+  <div class="meta">
+    <b>939953958229943_B</b><br>
+    KEPT<br>
+    blur 1034.89 &middot; bright 112.61<br>
+    dark 0.1165 &middot; blown 0.0685
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="764.52" data-bright="97.99"
+     data-id="939953958229943_F">
+  <a href="image_cubing/cubes/939953958229943_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/939953958229943_F.jpg" alt="939953958229943_F"></a>
+  <div class="meta">
+    <b>939953958229943_F</b><br>
+    KEPT<br>
+    blur 764.52 &middot; bright 97.99<br>
+    dark 0.2397 &middot; blown 0.0126
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="498.1" data-bright="98.29"
+     data-id="945520330872564_B">
+  <a href="image_cubing/cubes/945520330872564_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/945520330872564_B.jpg" alt="945520330872564_B"></a>
+  <div class="meta">
+    <b>945520330872564_B</b><br>
+    KEPT<br>
+    blur 498.1 &middot; bright 98.29<br>
+    dark 0.1457 &middot; blown 0.0033
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="519.84" data-bright="82.31"
+     data-id="945520330872564_F">
+  <a href="image_cubing/cubes/945520330872564_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/945520330872564_F.jpg" alt="945520330872564_F"></a>
+  <div class="meta">
+    <b>945520330872564_F</b><br>
+    KEPT<br>
+    blur 519.84 &middot; bright 82.31<br>
+    dark 0.4039 &middot; blown 0.0376
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="584.97" data-bright="108.35"
+     data-id="9473364729381759_B">
+  <a href="image_cubing/cubes/9473364729381759_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/9473364729381759_B.jpg" alt="9473364729381759_B"></a>
+  <div class="meta">
+    <b>9473364729381759_B</b><br>
+    KEPT<br>
+    blur 584.97 &middot; bright 108.35<br>
+    dark 0.2102 &middot; blown 0.0722
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="754.41" data-bright="100.07"
+     data-id="9473364729381759_F">
+  <a href="image_cubing/cubes/9473364729381759_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/9473364729381759_F.jpg" alt="9473364729381759_F"></a>
+  <div class="meta">
+    <b>9473364729381759_F</b><br>
+    KEPT<br>
+    blur 754.41 &middot; bright 100.07<br>
+    dark 0.2439 &middot; blown 0.0156
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="661.25" data-bright="137.42"
+     data-id="952065993090622_B">
+  <a href="image_cubing/cubes/952065993090622_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/952065993090622_B.jpg" alt="952065993090622_B"></a>
+  <div class="meta">
+    <b>952065993090622_B</b><br>
+    KEPT<br>
+    blur 661.25 &middot; bright 137.42<br>
+    dark 0.195 &middot; blown 0.0896
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="585.87" data-bright="70.4"
+     data-id="952065993090622_F">
+  <a href="image_cubing/cubes/952065993090622_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/952065993090622_F.jpg" alt="952065993090622_F"></a>
+  <div class="meta">
+    <b>952065993090622_F</b><br>
+    KEPT<br>
+    blur 585.87 &middot; bright 70.4<br>
+    dark 0.3247 &middot; blown 0.0001
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="335.0" data-bright="111.58"
+     data-id="952491972879199_B">
+  <a href="image_cubing/cubes/952491972879199_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/952491972879199_B.jpg" alt="952491972879199_B"></a>
+  <div class="meta">
+    <b>952491972879199_B</b><br>
+    KEPT<br>
+    blur 335.0 &middot; bright 111.58<br>
+    dark 0.2655 &middot; blown 0.1037
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="497.69" data-bright="89.65"
+     data-id="952491972879199_F">
+  <a href="image_cubing/cubes/952491972879199_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/952491972879199_F.jpg" alt="952491972879199_F"></a>
+  <div class="meta">
+    <b>952491972879199_F</b><br>
+    KEPT<br>
+    blur 497.69 &middot; bright 89.65<br>
+    dark 0.3297 &middot; blown 0.011
+  </div>
+</div>
+<div class="card dropped"
+     data-kept="0" data-reason="dark"
+     data-blur="598.19" data-bright="47.07"
+     data-id="958567712829554_B">
+  <a href="image_cubing/cubes/958567712829554_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/958567712829554_B.jpg" alt="958567712829554_B"></a>
+  <div class="meta">
+    <b>958567712829554_B</b><br>
+    DROPPED: dark<br>
+    blur 598.19 &middot; bright 47.07<br>
+    dark 0.6418 &middot; blown 0.0256
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="1206.01" data-bright="69.27"
+     data-id="958567712829554_F">
+  <a href="image_cubing/cubes/958567712829554_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/958567712829554_F.jpg" alt="958567712829554_F"></a>
+  <div class="meta">
+    <b>958567712829554_F</b><br>
+    KEPT<br>
+    blur 1206.01 &middot; bright 69.27<br>
+    dark 0.3085 &middot; blown 0.0239
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="506.38" data-bright="109.62"
+     data-id="978606567653204_B">
+  <a href="image_cubing/cubes/978606567653204_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/978606567653204_B.jpg" alt="978606567653204_B"></a>
+  <div class="meta">
+    <b>978606567653204_B</b><br>
+    KEPT<br>
+    blur 506.38 &middot; bright 109.62<br>
+    dark 0.1427 &middot; blown 0.0566
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="497.32" data-bright="100.15"
+     data-id="978606567653204_F">
+  <a href="image_cubing/cubes/978606567653204_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/978606567653204_F.jpg" alt="978606567653204_F"></a>
+  <div class="meta">
+    <b>978606567653204_F</b><br>
+    KEPT<br>
+    blur 497.32 &middot; bright 100.15<br>
+    dark 0.2424 &middot; blown 0.0118
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="388.38" data-bright="110.27"
+     data-id="992425652705649_B">
+  <a href="image_cubing/cubes/992425652705649_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/992425652705649_B.jpg" alt="992425652705649_B"></a>
+  <div class="meta">
+    <b>992425652705649_B</b><br>
+    KEPT<br>
+    blur 388.38 &middot; bright 110.27<br>
+    dark 0.2558 &middot; blown 0.0666
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="696.48" data-bright="88.75"
+     data-id="992425652705649_F">
+  <a href="image_cubing/cubes/992425652705649_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/992425652705649_F.jpg" alt="992425652705649_F"></a>
+  <div class="meta">
+    <b>992425652705649_F</b><br>
+    KEPT<br>
+    blur 696.48 &middot; bright 88.75<br>
+    dark 0.2155 &middot; blown 0.0123
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="681.74" data-bright="102.93"
+     data-id="997978145502849_B">
+  <a href="image_cubing/cubes/997978145502849_B.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/997978145502849_B.jpg" alt="997978145502849_B"></a>
+  <div class="meta">
+    <b>997978145502849_B</b><br>
+    KEPT<br>
+    blur 681.74 &middot; bright 102.93<br>
+    dark 0.331 &middot; blown 0.0873
+  </div>
+</div>
+<div class="card kept"
+     data-kept="1" data-reason=""
+     data-blur="791.89" data-bright="96.78"
+     data-id="997978145502849_F">
+  <a href="image_cubing/cubes/997978145502849_F.jpg" target="_blank"><img loading="lazy" src="image_cubing/cubes/997978145502849_F.jpg" alt="997978145502849_F"></a>
+  <div class="meta">
+    <b>997978145502849_F</b><br>
+    KEPT<br>
+    blur 791.89 &middot; bright 96.78<br>
+    dark 0.2588 &middot; blown 0.0099
+  </div>
+</div></div>
+<script>
+  const grid = document.getElementById('grid');
+  const cards = [...grid.children];
+  let current = 'all';
+
+  function show() {
+    let n = 0;
+    cards.forEach(c => {
+      let ok = current === 'all'
+        || (current === 'kept' && c.dataset.kept === '1')
+        || (current === 'dropped' && c.dataset.kept === '0')
+        || (current.startsWith('reason:') && c.dataset.reason.split(';').includes(current.slice(7)));
+      c.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    document.getElementById('count').textContent = ' showing ' + n;
+  }
+
+  document.querySelectorAll('button[data-filter]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('button[data-filter]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    current = b.dataset.filter;
+    show();
+  });
+
+  document.getElementById('sort').onchange = e => {
+    const [key, dir] = e.target.value.split('-');
+    const sorted = [...cards].sort((a, b) => {
+      if (key === 'id') return a.dataset.id.localeCompare(b.dataset.id);
+      const d = parseFloat(a.dataset[key]) - parseFloat(b.dataset[key]);
+      return dir === 'asc' ? d : -d;
+    });
+    sorted.forEach(c => grid.appendChild(c));
+  };
+
+  document.getElementById('size').oninput = e =>
+    grid.style.setProperty('--w', e.target.value + 'px');
+
+  show();
+</script>
+</body></html>
