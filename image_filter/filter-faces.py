@@ -76,6 +76,7 @@ def main():
     p.add_argument("--grid", type=int, default=4)
     p.add_argument("--percentile", type=float, default=90)
     # Placeholder thresholds
+    '''
     p.add_argument("--blur-min", type=float, default=100.0)
     p.add_argument("--brightness-min", type=float, default=50.0)
     p.add_argument("--brightness-max", type=float, default=220.0)
@@ -83,6 +84,13 @@ def main():
     p.add_argument("--pct-bright-max", type=float, default=0.3)
     p.add_argument("--contrast-min", type=float, default=50.0,
                    help="a dark face is only dropped if its grayscale std is below this")
+    '''
+    p.add_argument("--blur-min", type=float, default=200.0)
+    p.add_argument("--brightness-min", type=float, default=47.0)
+    p.add_argument("--brightness-max", type=float, default=165.0)
+    p.add_argument("--pct-dark-max", type=float, default=0.55)
+    p.add_argument("--pct-bright-max", type=float, default=0.25)
+    p.add_argument("--contrast-min", type=float, default=50.0)
     args = p.parse_args()
 
     face_ids = sorted(
